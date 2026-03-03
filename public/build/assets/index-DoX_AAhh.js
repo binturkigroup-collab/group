@@ -1,0 +1,1 @@
+import{r as o,v as s}from"./app-82U-eh1A.js";import{u}from"./index-Ch4pAAx4.js";var i=s[" useId ".trim().toString()]||(()=>{}),c=0;function f(r){const[t,e]=o.useState(i());return u(()=>{e(a=>a??String(c++))},[r]),t?`radix-${t}`:""}export{f as u};

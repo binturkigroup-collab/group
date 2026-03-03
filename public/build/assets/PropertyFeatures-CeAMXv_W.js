@@ -1,1 +1,0 @@
-import{j as r}from"./app-D8viNPnk.js";import{Card as e,CardHeader as t,CardTitle as s}from"./card-D4HxoMQj.js";import"./utils-B9ODhS1P.js";const m=({property:a})=>r.jsx(e,{className:"bg-background",children:r.jsx(t,{children:r.jsx(s,{className:"text-foreground",children:"Features & Amenities"})})});export{m as default};

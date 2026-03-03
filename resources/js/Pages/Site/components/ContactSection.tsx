@@ -115,7 +115,7 @@ const ContactSection = () => {
               </div>
               <div className="flex items-center gap-4">
                 <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-foreground font-body">Saudi Arabia</span>
+                <span className="text-foreground font-body">Dubai - UAE</span>
               </div>
             </div>
           </motion.div>

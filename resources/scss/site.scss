@@ -6,23 +6,23 @@
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 30 5% 12%;
+        --background: 0 0% 7%;
+        --foreground: 37 20% 90%;
 
-        --card: 0 0% 98%;
-        --card-foreground: 30 5% 12%;
+        --card: 0 0% 10%;
+        --card-foreground: 37 20% 90%;
 
-        --popover: 0 0% 100%;
-        --popover-foreground: 30 5% 12%;
+        --popover: 0 0% 10%;
+        --popover-foreground: 37 20% 90%;
 
         --primary: 37 45% 50%;
         --primary-foreground: 0 0% 100%;
 
-        --secondary: 37 15% 92%;
-        --secondary-foreground: 30 5% 15%;
+        --secondary: 37 10% 15%;
+        --secondary-foreground: 37 20% 85%;
 
-        --muted: 37 10% 94%;
-        --muted-foreground: 30 5% 40%;
+        --muted: 0 0% 14%;
+        --muted-foreground: 37 10% 55%;
 
         --accent: 37 45% 50%;
         --accent-foreground: 0 0% 100%;
@@ -30,8 +30,8 @@
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 100%;
 
-        --border: 37 15% 85%;
-        --input: 37 15% 85%;
+        --border: 37 10% 20%;
+        --input: 37 10% 20%;
         --ring: 37 45% 50%;
 
         --radius: 0.5rem;
@@ -39,16 +39,16 @@
         --gold: 37 45% 50%;
         --gold-light: 37 50% 65%;
         --gold-dark: 37 40% 35%;
-        --charcoal: 30 5% 12%;
-        --charcoal-light: 30 5% 25%;
+        --charcoal: 37 20% 90%;
+        --charcoal-light: 37 15% 70%;
 
-        --sidebar-background: 0 0% 98%;
-        --sidebar-foreground: 30 5% 12%;
+        --sidebar-background: 0 0% 9%;
+        --sidebar-foreground: 37 20% 90%;
         --sidebar-primary: 37 45% 50%;
         --sidebar-primary-foreground: 0 0% 100%;
-        --sidebar-accent: 37 15% 92%;
-        --sidebar-accent-foreground: 30 5% 12%;
-        --sidebar-border: 37 15% 85%;
+        --sidebar-accent: 37 10% 15%;
+        --sidebar-accent-foreground: 37 20% 90%;
+        --sidebar-border: 37 10% 20%;
         --sidebar-ring: 37 45% 50%;
     }
 }
@@ -91,47 +91,4 @@
     .gold-glow {
         box-shadow: 0 0 30px hsl(37 45% 60% / 0.15);
     }
-}
-
-#root {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-}
-
-.logo {
-    height: 6em;
-    padding: 1.5em;
-    will-change: filter;
-    transition: filter 300ms;
-}
-.logo:hover {
-    filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-    filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    a:nth-of-type(2) .logo {
-        animation: logo-spin infinite 20s linear;
-    }
-}
-
-.card {
-    padding: 2em;
-}
-
-.read-the-docs {
-    color: #888;
 }

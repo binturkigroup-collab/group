@@ -11,7 +11,6 @@ import "../scss/site.scss";
 import {LanguageContext, LanguageProvider} from "./LanguageDirection/LanguageContext";
 import { getWebsiteTheme } from "./LanguageDirection/themeWebsite";
 import {createLtrCache, createRtlCache} from "@/LanguageDirection/createEmotionCache";
-import AnalyticsProvider from "@/Providers/AnalyticsProvider";
 
 const queryClient = new QueryClient();
 const SiteAppRoot = ({children, lang} : PropsWithChildren<{lang: string}>) => {
@@ -29,9 +28,7 @@ const SiteAppRoot = ({children, lang} : PropsWithChildren<{lang: string}>) => {
                             <Toaster />
                             <Sonner />
                             <CssBaseline />
-                                <AnalyticsProvider measurementId={measurementId}>
-                                    {children}
-                                </AnalyticsProvider>
+                            {children}
                         </TooltipProvider>
                     </QueryClientProvider>
                 </ThemeProvider>
