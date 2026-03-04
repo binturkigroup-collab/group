@@ -1,0 +1,1 @@
+import{j as m}from"./app-C5YG0gDV.js";import{c as o}from"./utils-BR-azsm2.js";function s({className:e,...t}){return m.jsx("div",{className:o("animate-pulse rounded-md bg-muted",e),...t})}export{s as Skeleton};

@@ -1,1 +1,0 @@
-import{j as n}from"./app-82U-eh1A.js";const s="/build/assets/banner-CsPVI5XP.png",e=()=>n.jsx("section",{className:"w-full bg-background pt-16",children:n.jsx("img",{src:s,alt:"Bin Turki Group - Inspiring Living, Unforgettable Journeys",className:"w-full h-auto object-contain"})});export{e as default};

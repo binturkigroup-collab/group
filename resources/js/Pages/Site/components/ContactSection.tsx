@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Button } from "@/Pages/Site/components/ui/button";
 import { Input } from "@/Pages/Site/components/ui/input";
 import { Textarea } from "@/Pages/Site/components/ui/textarea";
@@ -9,6 +9,9 @@ import { z } from "zod";
 import {Container} from "typedi";
 import "reflect-metadata";
 import EmailService from "@/Services/NotificationService/EmailService/EmailService"
+import ReCAPTCHA from "react-google-recaptcha";
+import useRecaptcha from "@/Hooks/useRecaptcha";
+import useSnackbarHook from "@/Hooks/SnackbarHook";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
@@ -25,9 +28,23 @@ const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
 
+    const { capchaToken, recaptchaRef, handleRecaptcha } = useRecaptcha();
+    const [disabled, setDisabled] = React.useState(false);
+
+    // =========================================================================================
+    // Snackbar configuration section:
+
+    const {snackbar, setSnackbar, handleClose} =
+        useSnackbarHook({open: false, message: '', severity: "success"});
+
+    // =========================================================================================
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const result = contactSchema.safeParse(formData);
+      if (!capchaToken) return;
+
+      setDisabled(true)
 
     if (!result.success) {
       const fieldErrors: FormErrors = {};
@@ -49,6 +66,7 @@ const ContactSection = () => {
 
     emailService.sendEmail(data)
         .then((response) => {
+            setDisabled(false)
             toast({
                 title: "Message Sent",
                 description: "Thank you for contacting us. We'll get back to you shortly.",
@@ -56,6 +74,7 @@ const ContactSection = () => {
             setFormData({ name: "", email: "", phone: "", message: "" });
         })
         .catch((error) => {
+            setDisabled(false)
             toast({
                 title: "Error",
                 description: "Error Happened while sending email.",
@@ -167,7 +186,13 @@ const ContactSection = () => {
               />
               {errors.message && <p className="text-destructive text-sm mt-1 font-body">{errors.message}</p>}
             </div>
+              <ReCAPTCHA
+                  ref={recaptchaRef}
+                  sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                  onChange={handleRecaptcha}
+              />
             <Button
+                disabled={disabled}
               type="submit"
               className="w-full bg-gold-gradient text-primary-foreground font-body tracking-widest uppercase hover:opacity-90 transition-opacity"
             >

@@ -1,0 +1,1 @@
+import{r,A as c,j as m}from"./app-C5YG0gDV.js";import{P as u}from"./index-WlzJjxkx.js";import{u as l}from"./index-DI2Dn0Dt.js";var p="Portal",f=r.forwardRef((o,a)=>{const{container:e,...s}=o,[n,i]=r.useState(!1);l(()=>i(!0),[]);const t=e||n&&globalThis?.document?.body;return t?c.createPortal(m.jsx(u.div,{...s,ref:a}),t):null});f.displayName=p;export{f as P};
